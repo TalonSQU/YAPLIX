@@ -208,34 +208,53 @@ export async function runRulesGameplay(
   // Reserve separate bounded time for restart; run-local evidence above is
   // sealed before reload. A second game can never donate progress to the first.
   if (current.terminal.visible && endEvents.some(e => e.type === 'session_ended') && remaining() > 2500 && actions.length + 3 < maxActions) {
+    let restartPhase = 'restart control';
+    // Share the original gameplay watchdog and remaining budget. Wait on
+    // fresh bridge events, not assumptions about Windows renderer timing.
+    const restartDeadline = Date.now() + Math.min(8000, remaining());
+    const phaseTimeout = (limit = 3500) => {
+      const ms = Math.min(limit, remaining(), restartDeadline - Date.now());
+      if (ms <= 0) throw new Error('Restart probe budget exhausted');
+      return ms;
+    };
     try {
       const before = (await readEvents()).length;
-      await frame().locator('[data-yaplix-restart]').click(); log('restart', 'Restart');
-      await page.waitForFunction(n => (window as any).checkEvents.slice(n).some((e: ProbeEvent) => e.type === 'game_ready'), before, { timeout: Math.min(1800, remaining()) });
-      await frame().locator('[data-yaplix-start]').click(); log('start', 'Start after restart');
-      await page.waitForTimeout(180);
+      await frame().locator('[data-yaplix-restart]').click({ timeout: phaseTimeout() }); log('restart', 'Restart');
+      restartPhase = 'fresh game_ready';
+      await page.waitForFunction(n => (window as any).checkEvents.slice(n).some((e: ProbeEvent) => e.type === 'game_ready'), before, { timeout: phaseTimeout() });
+      const freshEvents = (await readEvents()).slice(before);
+      if (freshEvents.some(e => ['game_started', 'game_won', 'game_lost', 'session_ended'].includes(e.type))) throw new Error('Unexpected lifecycle before fresh Start');
+      const startBoundary = before + freshEvents.length;
+      restartPhase = 'fresh Start control';
+      await frame().locator('[data-yaplix-start]').click({ timeout: phaseTimeout() }); log('start', 'Start after restart');
+      restartPhase = 'fresh game_started';
+      await page.waitForFunction(n => (window as any).checkEvents.slice(n).some((e: ProbeEvent) => e.type === 'game_started'), startBoundary, { timeout: phaseTimeout() });
+      restartPhase = 'reset progress';
       const finalGoal = goal as Goal | null;
       let freshView = await readView();
       let reset = finalGoal ? progressOf(freshView.hud, finalGoal.metric) : null;
-      const hudDeadline = Date.now() + Math.min(700, remaining());
+      const hudDeadline = Date.now() + phaseTimeout(700);
       while (reset === null && Date.now() < hudDeadline) {
         await page.waitForTimeout(40); freshView = await readView();
         reset = finalGoal ? progressOf(freshView.hud, finalGoal.metric) : null;
       }
       const evs = (await readEvents()).slice(before);
-      const playable = evs.some(e => e.type === 'game_started') && !evs.some(e => ['game_won', 'game_lost', 'session_ended'].includes(e.type)) && reset === samples.find(s => s.progress !== null)?.progress;
+      const playable = evs.slice(startBoundary - before).some(e => e.type === 'game_started') && !evs.some(e => ['game_won', 'game_lost', 'session_ended'].includes(e.type)) && reset === samples.find(s => s.progress !== null)?.progress;
       // Exercise a real action in the new realm too.
+      restartPhase = 'fresh input';
       const beforeInput = await frame().evaluate(() => document.querySelector('canvas')?.toDataURL() ?? '');
       const freshKey = options.snake && freshView.pixels ? snakeStep({ ...options.snake, cells: freshView.pixels }, options.snake.palette) : 'ArrowRight';
       if (!freshKey) throw new Error('No observable safe restart action');
       await page.keyboard.down(freshKey); log('key', freshKey + ' after restart');
-      await page.waitForTimeout(220);
-      await page.keyboard.up(freshKey);
+      try { await page.waitForTimeout(phaseTimeout(220)); }
+      finally { await page.keyboard.up(freshKey); }
       const afterInput = await frame().evaluate(() => document.querySelector('canvas')?.toDataURL() ?? '');
       const stillPlaying = !(await readEvents()).slice(before).some(e => ['game_won', 'game_lost', 'session_ended'].includes(e.type));
       restart = { level: playable && beforeInput !== afterInput && stillPlaying && errors.length === 0 ? 'VERIFIED' : 'NOT_VERIFIED', detail: 'fresh run: ' + JSON.stringify({ playable, reset, baseline: samples.find(s => s.progress !== null)?.progress, renderedChange: beforeInput !== afterInput, stillPlaying }) };
       await screenshot('restart');
-    } catch { restart = { level: 'FAILED', detail: 'restart did not produce fresh ready/start/reset progress' }; }
+    } catch (error) {
+      restart = { level: 'FAILED', detail: 'restart failed during ' + restartPhase + (error instanceof Error && error.name === 'TimeoutError' ? ' (timeout)' : '') };
+    }
   }
   const evidence: RulesEvidence = { goal, goalReason, rules, actions, samples, stopReason, elapsedMs: Date.now() - begin, startedAt, restart, screenshots };
   return {
