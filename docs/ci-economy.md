@@ -22,8 +22,8 @@
 Восстановление выполняется **только по команде владельца**, без автоматического
 таймера. Из корня клона через аутентифицированный GitHub CLI:
 
-1. Прочитайте `gh api repos/Sashido01/yaplix/actions/permissions` и состояния
-   `gh api repos/Sashido01/yaplix/actions/workflows`. При необходимости верните
+1. Прочитайте `gh api repos/TalonSQU/YAPLIX/actions/permissions` и состояния
+   `gh api repos/TalonSQU/YAPLIX/actions/workflows`. При необходимости верните
    исходно активные workflows через `PUT .../actions/workflows/ID/enable`.
 2. Выполните команду ниже; сохраните исходное
    `sha_pinning_required:false`, не меняйте protection, permissions token или тариф.
@@ -34,7 +34,7 @@
    разрешением выпустить релиз без этой проверки.
 
 ```sh
-gh api --method PUT repos/Sashido01/yaplix/actions/permissions -F enabled=true -f allowed_actions=all
+gh api --method PUT repos/TalonSQU/YAPLIX/actions/permissions -F enabled=true -f allowed_actions=all
 ```
 
 ## Что выполняется

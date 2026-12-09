@@ -1,6 +1,6 @@
 # YAPLIX Arena MVP — локальный общий рейтинг
 
-Issue [#52](https://github.com/Sashido01/YAPLIX/issues/52). Изменения в отдельной
+Issue [#52](https://github.com/TalonSQU/YAPLIX/issues/52). Изменения в отдельной
 ветке; Draft PR не разрешает merge. Arena предназначена для доверенной частной
 LAN. Нет регистрации, синхронного игрового мира или внешнего сервиса.
 

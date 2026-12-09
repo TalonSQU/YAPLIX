@@ -185,15 +185,15 @@ GET protection и rulesets: HTTP 403 Pro/Public. Никакие settings не м
 при такой server configuration. Это отдельный внешний blocker, не повод
 ослаблять проверки или автоматически менять тариф/видимость/permissions.
 
-Текущий main run [38868311721](https://github.com/Sashido01/YAPLIX/actions/runs/38868311721):
+Текущий main run [38868311721](https://github.com/TalonSQU/YAPLIX/actions/runs/38868311721):
 Ubuntu 12m30s PASS, Windows 20m56s FAIL, secret-scan 8s PASS. Windows browser:
 232 passed / 342 intentional skipped / 2 failed. Первый отказ — jobs background
 offline сценарий: timeout 20 s на Start после reload. Второй — unresponsive
 gameplay: ожидаемый `BROWSER_GAMEPLAY_TIMEOUT` получен, но total 24881 ms >
 assertion 22000 ms. Точная причина и безопасное исправление не подтверждены;
 production gameplay и timeouts в этой задаче не менялись, тесты остаются в FULL.
-Сравнение: [успешный PR run](https://github.com/Sashido01/YAPLIX/actions/runs/38866137375)
-и [предыдущий отказ](https://github.com/Sashido01/YAPLIX/actions/runs/38862850604).
+Сравнение: [успешный PR run](https://github.com/TalonSQU/YAPLIX/actions/runs/38866137375)
+и [предыдущий отказ](https://github.com/TalonSQU/YAPLIX/actions/runs/38862850604).
 
 **VERDICT: PARTIAL.** Локальная реализация подготовлена; production/hosted PASS
 не заявляется. Нужны разрешённый push/PR и один FULL нового workflow (сам diff

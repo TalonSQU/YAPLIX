@@ -119,8 +119,8 @@ Git статус этого задания — в `.local/yaplix-observability-g
   Новый LIVE в MICRO-036.2 не запускался, inference/repair POST **0**.
 - [Демонстрация 4:30 и матрица 8+7](defense-readiness.md): saved LLM fallback должен
   быть проверен до выступления; выбранного подтверждённого резерва в этом аудите нет.
-- PR [#34](https://github.com/Sashido01/YAPLIX/pull/34) и
-  [#37](https://github.com/Sashido01/YAPLIX/pull/37) — OPEN Draft, не изменялись.
+- PR [#34](https://github.com/TalonSQU/YAPLIX/pull/34) и
+  [#37](https://github.com/TalonSQU/YAPLIX/pull/37) — OPEN Draft, не изменялись.
   Actions read-only GET `enabled:false`; отсутствие hosted checks не PASS.
 - NEXT: review отдельного docs-only PR без merge; затем отдельная задача на
   metadata contract и разрешённая проверка provenance/репетиция. Production,

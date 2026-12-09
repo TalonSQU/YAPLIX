@@ -2,7 +2,7 @@
 
 # Текущий статус — MICRO-036.2
 
-> MICRO-036.3, 19 октября 2026: в ветке [PR #46](https://github.com/Sashido01/YAPLIX/pull/46) metadata contract исправлен: текущий Full HTML сохраняет три профиля, исторические два читаются без добавления landscape. Полный offline job/checker/save/API путь проверяется тестами. PR ещё не слит; LIVE и общий MVP этим не подтверждены. Аудит MICRO-036.2 ниже описывает исторический main `942387e`, а не исправленную ветку. [Исправление и границы](../known-errors.md).
+> MICRO-036.3, 19 октября 2026: в ветке [PR #46](https://github.com/TalonSQU/YAPLIX/pull/46) metadata contract исправлен: текущий Full HTML сохраняет три профиля, исторические два читаются без добавления landscape. Полный offline job/checker/save/API путь проверяется тестами. PR ещё не слит; LIVE и общий MVP этим не подтверждены. Аудит MICRO-036.2 ниже описывает исторический main `942387e`, а не исправленную ветку. [Исправление и границы](../known-errors.md).
 
 18 октября 2026 (Europe/Moscow). Проверенный main/база:
 `942387eb1fc06792767bddf2ae766cd0ed4676ff` — merge PR #44, MICRO-036.1.
@@ -21,8 +21,8 @@
   Новый LIVE в MICRO-036.2 не запускался, inference/repair POST **0**.
 - [Демонстрация 4:30 и матрица 8+7](demo-readiness-2026-10-18.md): saved LLM fallback должен
   быть проверен до выступления; выбранного подтверждённого резерва в этом аудите нет.
-- PR [#34](https://github.com/Sashido01/YAPLIX/pull/34) и
-  [#37](https://github.com/Sashido01/YAPLIX/pull/37) — OPEN Draft, не изменялись.
+- PR [#34](https://github.com/TalonSQU/YAPLIX/pull/34) и
+  [#37](https://github.com/TalonSQU/YAPLIX/pull/37) — OPEN Draft, не изменялись.
   Actions read-only GET `enabled:false`; отсутствие hosted checks не PASS.
 - NEXT: review отдельного docs-only PR без merge; затем отдельная задача на
   metadata contract и разрешённая проверка provenance/репетиция. Production,

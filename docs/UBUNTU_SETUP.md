@@ -10,7 +10,7 @@ Ubuntu: per-user установка без изменения ОС; незави
 
 ## Инструменты
 
-- Git и доступ к приватному `Sashido01/YAPLIX`; `gh auth status` должен проходить
+- Git и доступ к публичному `TalonSQU/YAPLIX`; для авторизованных операций `gh auth status` должен проходить
   в обычном терминале с доступом к существующему proxy/keyring.
 - Node **24.18+ (24.x)** и npm. Node 22 на данном хосте не подходит launcher.
 - Python 3.11+ для repository checks; здесь проверен Python 3.12.
@@ -52,13 +52,13 @@ export PATH="$PWD/.local/ubuntu-tools/node-v24.18.0-linux-x64/bin:$PATH"
 вариант выше с другим именем каталога отдельно не исполнялся. Только Linux x64.
 Для ARM нужен соответствующий официальный архив и его контрольная сумма.
 
-## Чистый приватный клон
+## Чистый клон
 
 При уже настроенном доступе GitHub:
 
 ```sh
 gh auth status
-gh repo clone Sashido01/YAPLIX yaplix -- --branch main
+gh repo clone TalonSQU/YAPLIX yaplix -- --branch main
 cd yaplix
 node --version
 npm ci

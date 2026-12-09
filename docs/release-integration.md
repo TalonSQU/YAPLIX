@@ -19,10 +19,10 @@
 
 | Порядок | PR | Включённый head |
 | --- | --- | --- |
-| 1 | [#53 Arena MVP](https://github.com/Sashido01/YAPLIX/pull/53) | `364bd2194890df3a205f82086402b652c6f9b372` |
-| 2 | [#56 LAN Setup](https://github.com/Sashido01/YAPLIX/pull/56) | `1d7c72907497b50eb38640d2a6ee91e0e7874cc6` |
-| 3 | [#54 UI-001](https://github.com/Sashido01/YAPLIX/pull/54) | `2e77b5650e15a5ed9d5dc175521dfe6a63053d77` |
-| 4 | [#57 Документация](https://github.com/Sashido01/YAPLIX/pull/57) | `1c1e55630317edbff7c98bdd522c3065ddbced65` |
+| 1 | [#53 Arena MVP](https://github.com/TalonSQU/YAPLIX/pull/53) | `364bd2194890df3a205f82086402b652c6f9b372` |
+| 2 | [#56 LAN Setup](https://github.com/TalonSQU/YAPLIX/pull/56) | `1d7c72907497b50eb38640d2a6ee91e0e7874cc6` |
+| 3 | [#54 UI-001](https://github.com/TalonSQU/YAPLIX/pull/54) | `2e77b5650e15a5ed9d5dc175521dfe6a63053d77` |
+| 4 | [#57 Документация](https://github.com/TalonSQU/YAPLIX/pull/57) | `1c1e55630317edbff7c98bdd522c3065ddbced65` |
 
 История сохранена merge-коммитами в интеграционной ветке. #56 включает #53 как предка; Arena не применялась повторно. Смысловые конфликты: форма `assets/index.html` сохраняет подсказку Arena и select/placeholder UI-001; `src/ui.ts` сохраняет загрузку Arena/LAN и цветовые атрибуты заданий. README основан на коротком варианте #57, руководство Arena — на полном варианте #56. `known-errors` сохраняет обе группы решений и архивные ссылки.
 
@@ -71,7 +71,7 @@ README и текущие руководства описывают кандид�
 
 ## Физическая проверка и NOT_VERIFIED
 
-**HUMAN_REPORTED:** Issue [#55](https://github.com/Sashido01/YAPLIX/issues/55) фиксирует проверку владельцем прежнего #53 на двух физических телефонах после ручного узкого Allow TCP52605: один QR, независимые партии, Фос/Сани, 150/150. Это не новая проверка интеграции, LAN helper, iOS или вместимости. Более ранний QR Android/Brave описан в [архиве](archive/micro-036-stable-phone-port.md).
+**HUMAN_REPORTED:** Issue [#55](https://github.com/TalonSQU/YAPLIX/issues/55) фиксирует проверку владельцем прежнего #53 на двух физических телефонах после ручного узкого Allow TCP52605: один QR, независимые партии, Фос/Сани, 150/150. Это не новая проверка интеграции, LAN helper, iOS или вместимости. Более ранний QR Android/Brave описан в [архиве](archive/micro-036-stable-phone-port.md).
 
 **NOT_VERIFIED:** реальный elevated Apply/UAC, отмена credential prompt, системный rollback/удаление на новой машине; Linux runtime и hosted Windows/Ubuntu; физическая матрица Android/iOS/WebView/Telegram, длительная нагрузка; произвольный LLM gameplay, свежий LIVE и A/B. Браузерные mocks Firewall не меняют систему. Локальный self-GET не доказывает соединение телефона. Arena — рейтинг доверенных клиентских событий, не античит.
 

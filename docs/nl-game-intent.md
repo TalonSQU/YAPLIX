@@ -257,11 +257,11 @@ Remote refs обновлены `git fetch origin`, затем сопоставл
 | Объект | Проверенный commit SHA | Состояние |
 | --- | --- | --- |
 | main / origin/main | `bf85925968372b072a507696aa43b63da4a2b8bc` | Без изменений; ни один NL PR не слит |
-| [PR #39](https://github.com/Sashido01/YAPLIX/pull/39) | `fbc71e234f0c804d0eb71cf8aa2d555b7a064bd6` | OPEN, base main, mergeable |
-| [PR #40](https://github.com/Sashido01/YAPLIX/pull/40), проверенный код | `8a63673242464f8487908ac05239e933e95c4b21` | OPEN, base test/nl-000-prompt-baseline, mergeable |
-| [PR #38](https://github.com/Sashido01/YAPLIX/pull/38) | `4e3d55f9f141e4a9991dc7ccc3ea2b9dd6cc7c81` | OPEN, base main; не изменялся |
-| [PR #37](https://github.com/Sashido01/YAPLIX/pull/37) | `e4a6db09a0065a95d946f50c46c891db15fc27ca` | OPEN/Draft; не изменялся |
-| [PR #34](https://github.com/Sashido01/YAPLIX/pull/34) | `7b61d97faf2ea44f1c5af672feb47003da518782` | OPEN/Draft, отдельный recorder/validator/UI scope; не изменялся |
+| [PR #39](https://github.com/TalonSQU/YAPLIX/pull/39) | `fbc71e234f0c804d0eb71cf8aa2d555b7a064bd6` | OPEN, base main, mergeable |
+| [PR #40](https://github.com/TalonSQU/YAPLIX/pull/40), проверенный код | `8a63673242464f8487908ac05239e933e95c4b21` | OPEN, base test/nl-000-prompt-baseline, mergeable |
+| [PR #38](https://github.com/TalonSQU/YAPLIX/pull/38) | `4e3d55f9f141e4a9991dc7ccc3ea2b9dd6cc7c81` | OPEN, base main; не изменялся |
+| [PR #37](https://github.com/TalonSQU/YAPLIX/pull/37) | `e4a6db09a0065a95d946f50c46c891db15fc27ca` | OPEN/Draft; не изменялся |
+| [PR #34](https://github.com/TalonSQU/YAPLIX/pull/34) | `7b61d97faf2ea44f1c5af672feb47003da518782` | OPEN/Draft, отдельный recorder/validator/UI scope; не изменялся |
 
 После публикации отчёта HEAD #40 дополнится только documentation commit.
 Тестируемый production source остаётся побайтно тем же, что в указанном code SHA.

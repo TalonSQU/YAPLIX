@@ -4,7 +4,7 @@
   <p>Создавайте браузерные игры по обычному текстовому описанию — без ручного программирования.<br>
   YAPLIX обращается к выбранной AI-модели, проверяет HTML, сохраняет игру и позволяет менять её новыми запросами.</p>
   <p>
-    <a href="https://github.com/Sashido01/YAPLIX/releases/latest"><strong>Скачать YAPLIX</strong></a> ·
+    <a href="https://github.com/TalonSQU/YAPLIX/releases/latest"><strong>Скачать YAPLIX</strong></a> ·
     <a href="#быстрый-старт">Быстрый старт</a> ·
     <a href="#как-это-работает">Как это работает</a> ·
     <a href="docs/ROADMAP.md">Дорожная карта</a>
@@ -59,7 +59,7 @@ viewport 390×844, а не физический телефон. Статус л�
 
 ### 1. Установите приложение
 
-Перейдите на страницу **[последнего релиза](https://github.com/Sashido01/YAPLIX/releases/latest)**
+Перейдите на страницу **[последнего релиза](https://github.com/TalonSQU/YAPLIX/releases/latest)**
 и выберите пакет для своей системы.
 
 | Система | Что скачать | Особенности |
@@ -190,7 +190,7 @@ YAPLIX использует **TypeScript, Node.js 24, Hono, SQLite, Chromium/Pla
 Запуск из чистого клона при установленном Node.js 24.18+:
 
 ```bash
-git clone https://github.com/Sashido01/YAPLIX.git
+git clone https://github.com/TalonSQU/YAPLIX.git
 cd YAPLIX
 npm ci
 npm run checker:install
@@ -232,6 +232,6 @@ npm run check:integration
 [Авторы и вклад](AUTHORS.md)
 
 Выпущенные версии и установщики находятся в
-[GitHub Releases](https://github.com/Sashido01/YAPLIX/releases).
+[GitHub Releases](https://github.com/TalonSQU/YAPLIX/releases).
 Новые предложения и воспроизводимые ошибки можно оставить в
-[Issues](https://github.com/Sashido01/YAPLIX/issues).
+[Issues](https://github.com/TalonSQU/YAPLIX/issues).
