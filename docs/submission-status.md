@@ -1,7 +1,7 @@
 # Техническое состояние YAPLIX — 29 октября 2026
 
 **MVP scope: техническая проверка и наблюдённый LIVE пользовательский сценарий.**
-[PR #69 и актуальное состояние публикации](https://github.com/Sashido01/YAPLIX/pull/69).
+[PR #69 и актуальное состояние публикации](https://github.com/TalonSQU/YAPLIX/pull/69).
 Точный опубликованный commit и установочные artifacts указываются в GitHub.
 Решение владельца RELEASE-011 от 29 октября уточняет release policy ниже.
 
@@ -70,7 +70,7 @@ Gitleaks дерева/diff/new history был PASS перед первым push 
 Решение принято в RELEASE-011 по поручению владельца, отдельно от факта зелёного
 CI: `NOT_VERIFIED` означает недостаток evidence, а не подтверждённый дефект.
 Универсальное автоматическое доказательство всех механик произвольной LLM-игры
-не входит в обязательные условия этого MVP. Issue [#70](https://github.com/Sashido01/YAPLIX/issues/70)
+не входит в обязательные условия этого MVP. Issue [#70](https://github.com/TalonSQU/YAPLIX/issues/70)
 остаётся открытой P1-задачей развития причинного Canvas input-proof.
 
 | Результат | Что подтверждает | Чего не подтверждает |
@@ -108,7 +108,7 @@ SHA-сверенный export; keyboard и эмулированный touch, с�
 Физические Android/iOS/Telegram не объявляются проверенными.
 
 На `8eb79ed793addec94451f7572b8406d059927e07` все пять jobs
-[run 40912869154](https://github.com/Sashido01/YAPLIX/actions/runs/40912869154)
+[run 40912869154](https://github.com/TalonSQU/YAPLIX/actions/runs/40912869154)
 SUCCESS: Ubuntu и Windows по 700 browser PASS / 0 FAIL / 2240 profile SKIP,
 unit/backend и performance PASS, Windows source/Lite/Full installer и secret scan
 PASS. Последующее изменение policy/README проверяется по собственному SHA;

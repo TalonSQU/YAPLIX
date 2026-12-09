@@ -97,7 +97,7 @@ MICRO-019 паузе; hosted Windows/Ubuntu/secret-scan не являются PA
 ## MICRO-036.2 — физическая приёмка: подтверждение владельца
 
 18 октября 2026, проверенная база main `942387eb1fc06792767bddf2ae766cd0ed4676ff`.
-PR [#44](https://github.com/Sashido01/YAPLIX/pull/44) merged в этот SHA;
+PR [#44](https://github.com/TalonSQU/YAPLIX/pull/44) merged в этот SHA;
 описание «без merge» в начале относится к сдаче MICRO-036.1, а не текущему main.
 
 В запросе MICRO-036.2 владелец подтвердил физическое подключение Android/Brave,

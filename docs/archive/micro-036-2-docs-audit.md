@@ -12,9 +12,9 @@
 - `git status --short`: tracked clean; единственный untracked — PDF владельца.
   `git pull --ff-only`: Already up to date. Новая ветка создана от этого main.
 - Read-only PR API: #44 MERGED, merge SHA равен базе выше;
-  [#34](https://github.com/Sashido01/YAPLIX/pull/34) OPEN Draft,
+  [#34](https://github.com/TalonSQU/YAPLIX/pull/34) OPEN Draft,
   head `7b61d97faf2ea44f1c5af672feb47003da518782`;
-  [#37](https://github.com/Sashido01/YAPLIX/pull/37) OPEN Draft,
+  [#37](https://github.com/TalonSQU/YAPLIX/pull/37) OPEN Draft,
   head `e4a6db09a0065a95d946f50c46c891db15fc27ca`. Draft PR не менялись.
   Первый GraphQL GET #34 дал timeout; REST GET подтвердил Draft, timeout не verdict.
 - Actions GET: `enabled:false`, `sha_pinning_required:false`.

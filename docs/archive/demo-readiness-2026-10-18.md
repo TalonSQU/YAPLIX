@@ -2,7 +2,7 @@
 
 # Приёмка YAPLIX
 
-> MICRO-036.3, 19 октября 2026: в ветке [PR #46](https://github.com/Sashido01/YAPLIX/pull/46) metadata contract исправлен: текущий Full HTML сохраняет три профиля, исторические два читаются без добавления landscape. Полный offline job/checker/save/API путь проверяется тестами. PR слит 19 октября 2026 и включён в main `d389821`; LIVE и общий MVP этим не подтверждены. Аудит MICRO-036.2 ниже описывает исторический main `942387e`, а не исправленную ветку. [Исправление и границы](../known-errors.md).
+> MICRO-036.3, 19 октября 2026: в ветке [PR #46](https://github.com/TalonSQU/YAPLIX/pull/46) metadata contract исправлен: текущий Full HTML сохраняет три профиля, исторические два читаются без добавления landscape. Полный offline job/checker/save/API путь проверяется тестами. PR слит 19 октября 2026 и включён в main `d389821`; LIVE и общий MVP этим не подтверждены. Аудит MICRO-036.2 ниже описывает исторический main `942387e`, а не исправленную ветку. [Исправление и границы](../known-errors.md).
 
 ## Исторический статус — MICRO-036.2
 
@@ -153,7 +153,7 @@ VERIFIED — есть evidence ровно указанного свойства;
 | M3 | Начало → gameplay → победа/поражение, управление | PARTIAL | [Исторический gameplay MICRO-027](micro-027-report.md#ui--gameplay-proof-and-limits), [TASK-010](task-010-report.md). Owner-confirmed Android запуск не подтверждает оба финала или правила произвольного HTML. |
 | M4 | Self-contained HTML5+JS для WebView | PARTIAL | [Static/offline checker](../../src/full-html-check.ts), [runtime/offline tests](../../tests/runtime.spec.ts), [реальный export MICRO-027](micro-027-report.md). Физический embedded Android WebView/WKWebView не подтверждён; Brave не заменяет эти клиенты. |
 | M5 | Команда 2–4 человека | PARTIAL | [AUTHORS](../../AUTHORS.md) заявляет команду из 3 человек, но участники №2/№3 и их вклад пока placeholders. Декларация есть; фактический состав независимо не подтверждён. Агенты не считаются командой. |
-| M6 | Git с историей разработки | VERIFIED | Проверены main `942387eb`, предыдущие commits и [merge PR #44](https://github.com/Sashido01/YAPLIX/pull/44). Это наличие истории, не оценка организаторов. |
+| M6 | Git с историей разработки | VERIFIED | Проверены main `942387eb`, предыдущие commits и [merge PR #44](https://github.com/TalonSQU/YAPLIX/pull/44). Это наличие истории, не оценка организаторов. |
 | M7 | Презентация 3–5 минут | PARTIAL | Сценарий 4:30 выше подготовлен. Репетиция/запись, подтверждённый локальный LLM fallback и новая успешная генерация на этом HEAD отсутствуют. |
 | M8 | Использование AI при разработке и/или генерации | VERIFIED | Задокументированы реальные [LLM вызовы MICRO-027](micro-027-report.md#live--four-post-no-hidden-retries) и [TASK-010](task-010-report.md). 0 новых POST в этом аудите не отменяет исторический evidence. |
 
