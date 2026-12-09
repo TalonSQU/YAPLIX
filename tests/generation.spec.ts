@@ -180,7 +180,11 @@ test('production API real browser rejection repairs only once and persists no br
  const engine=new GenerationEngine([{route:'primary',provider:'synthetic',model:'test',readiness:async()=>'ready',complete:async()=>({code:++calls===1?broken:strictCanvas(),model:'test-actual'})}],{timeoutMs:20000});
  const store=new Store(':memory:'),jobs=new GenerationJobs(store,engine);try{
   const created=jobs.create('owner','browser-repair-test',{spec,mode:'live',providerMode:'auto',telegramConsent:false});let result=jobs.get('owner',created.jobId);
-  for(let i=0;i<500&&!['completed','needs_attention','failed'].includes(result.stage);i++){await new Promise(resolve=>setTimeout(resolve,20));result=jobs.get('owner',created.jobId);}
+  // Observe terminal job state within the configured 20s engine budget
+  // plus a bounded 2s allowance for job persistence/dispatch. The former
+  // 500 × 20ms poll could fail while a valid browser check was still running.
+  await expect.poll(()=>jobs.get('owner',created.jobId).stage,{timeout:22000,intervals:[50,100,200]}).toMatch(/^(completed|needs_attention|failed)$/);
+  result=jobs.get('owner',created.jobId);
   expect(result.stage).toBe('completed');const version=store.getVersion(result.versionId!);expect(version.generation!.attempts.map((a:any)=>a.outcome)).toEqual(['rejected','accepted']);expect(store.list()).toHaveLength(1);expect(store.history(version.gameId)).toHaveLength(1);expect(version.html).toBe(strictCanvas());
  }finally{await jobs.close();engine.close();store.close();}
 });
